@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>代号 518 的终极任务</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  color:#4a4a4a;min-height:100vh;min-height:100dvh;
+  background:linear-gradient(160deg,#FFF5F0 0%,#FFE8E0 40%,#FFF0E8 70%,#F8E8FF 100%);
+  overflow-x:hidden;display:flex;align-items:center;justify-content:center;
+}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fall{
+  0%{transform:translateY(-10vh) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+.lock-screen{
+  width:100%;max-width:400px;padding:20px;text-align:center;
+  animation:fadeInUp .8s ease both;
+}
+
+.lock-icon{
+  width:80px;height:80px;margin:0 auto 24px;
+  background:linear-gradient(135deg,#E8A0BF,#D090C8);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:36px;color:#fff;
+  box-shadow:0 8px 30px rgba(232,160,191,.4);
+  animation:float 3s ease-in-out infinite;
+}
+
+.lock-title{
+  font-size:24px;font-weight:700;
+  background:linear-gradient(135deg,#E8A0BF,#F0C060);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;
+}
+
+.lock-subtitle{
+  font-size:14px;color:#8A8A8A;margin-bottom:32px;
+}
+
+.password-input{
+  width:100%;padding:16px 20px;border-radius:16px;border:2px solid #F0E0E8;
+  background:rgba(255,255,255,.8);font-size:18px;text-align:center;
+  color:#4a4a4a;outline:none;transition:all .3s ease;
+  margin-bottom:16px;letter-spacing:4px;
+}
+.password-input:focus{
+  border-color:#E8A0BF;box-shadow:0 0 0 4px rgba(232,160,191,.15);
+  background:#fff;
+}
+.password-input.shake{animation:shake .5s ease}
+
+.btn-unlock{
+  width:100%;padding:14px;border-radius:50px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#E8A0BF,#D090C8);
+  color:#fff;font-size:16px;font-weight:600;
+  box-shadow:0 4px 20px rgba(232,160,191,.4);
+  transition:all .3s ease;
+}
+.btn-unlock:active{transform:translateY(-2px);box-shadow:0 6px 24px rgba(232,160,191,.5)}
+.btn-unlock:disabled{opacity:.5;pointer-events:none}
+
+.error-msg{
+  color:#E87E7E;font-size:13px;margin-top:12px;min-height:20px;
+  opacity:0;transition:opacity .3s ease;
+}
+.error-msg.show{opacity:1}
+
+.petal{
+  position:fixed;width:12px;height:12px;background:rgba(232,160,191,.3);
+  border-radius:50% 0 50% 50%;pointer-events:none;z-index:0;
+  animation:fall linear infinite;
+}
+</style>
+</head>
+<body>
+
+<div class="petal" style="left:10%;animation-duration:8s;animation-delay:0s"></div>
+<div class="petal" style="left:30%;animation-duration:10s;animation-delay:2s"></div>
+<div class="petal" style="left:50%;animation-duration:9s;animation-delay:4s"></div>
+<div class="petal" style="left:70%;animation-duration:11s;animation-delay:1s"></div>
+<div class="petal" style="left:90%;animation-duration:8.5s;animation-delay:3s"></div>
+
+<div class="lock-screen">
+  <div class="lock-icon">&#128274;</div>
+  <div class="lock-title">代号 518 的终极任务</div>
+  <div class="lock-subtitle">请输入访问密码继续</div>
+  <input type="password" class="password-input" id="pwdInput" placeholder="输入密码" maxlength="20">
+  <button class="btn-unlock" id="unlockBtn">进入任务</button>
+  <div class="error-msg" id="errorMsg">密码错误，请重试</div>
+</div>
+
+<script>
+// ==================== 配置区域 ====================
+// 修改这里的密码为你想要的密码
+const CORRECT_PASSWORD = '张伟';
+// 目标页面文件名
+const TARGET_PAGE = '20260402.html';
+// ==================== 配置结束 ====================
+
+const pwdInput = document.getElementById('pwdInput');
+const unlockBtn = document.getElementById('unlockBtn');
+const errorMsg = document.getElementById('errorMsg');
+
+function checkPassword() {
+  const input = pwdInput.value.trim();
+  if (input === CORRECT_PASSWORD) {
+    sessionStorage.setItem('auth_518', '1');
+    window.location.href = TARGET_PAGE;
+  } else {
+    pwdInput.classList.add('shake');
+    errorMsg.classList.add('show');
+    pwdInput.value = '';
+    pwdInput.focus();
+    setTimeout(() => pwdInput.classList.remove('shake'), 500);
+  }
+}
+
+unlockBtn.addEventListener('click', checkPassword);
+pwdInput.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') checkPassword();
+});
+
+setTimeout(() => pwdInput.focus(), 500);
+</script>
+
+</body>
+</html>
